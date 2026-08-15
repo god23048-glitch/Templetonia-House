@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Templetonia House | Coastal Holiday Rental in Hopetoun, WA</title>
+  <style>
+    :root {
+      --primary: #0F4C5C;
+      --secondary: #E3A857;
+      --bg-light: #F8F9FA;
+      --text-dark: #2D3142;
+      --text-muted: #6C757D;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { color: var(--text-dark); background-color: var(--bg-light); line-height: 1.6; }
+
+    /* Header Navigation */
+    header {
+      position: sticky; top: 0; background: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 5%;
+    }
+    .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+    nav a { margin-left: 1.5rem; text-decoration: none; color: var(--text-dark); font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    
+    .btn-nav {
+      background: var(--primary); color: var(--white); border: none;
+      padding: 0.5rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: 600;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(15, 76, 92, 0.45), rgba(15, 76, 92, 0.45)), 
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover;
+      color: var(--white); padding: 8rem 5% 6rem; text-align: center;
+    }
+    .hero h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 2rem; }
+    .btn-primary {
+      background: var(--secondary); color: var(--text-dark);
+      padding: 0.8rem 2rem; text-decoration: none; border-radius: 6px; font-weight: 700; display: inline-block;
+    }
+
+    /* Amenities Bar */
+    .features-bar {
+      background: var(--white); display: flex; justify-content: space-around;
+      flex-wrap: wrap; padding: 2rem 5%; margin-top: -3rem; border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08); max-width: 1100px; margin-left: auto; margin-right: auto;
+    }
+    .feature-item { text-align: center; margin: 0.5rem; }
+    .feature-item span { font-size: 1.8rem; display: block; }
+    .feature-item p { font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+
+    /* Main Sections */
+    section { padding: 4rem 5%; max-width: 1200px; margin: auto; }
+    .section-title { font-size: 2rem; color: var(--primary); text-align: center; margin-bottom: 2rem; }
+
+    /* Gallery Grid */
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .gallery-item {
+      height: 220px; background-size: cover; background-position: center;
+      border-radius: 8px; transition: transform 0.3s; cursor: pointer;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+
+    /* Tabs Section */
+    .tabs { display: flex; justify-content: center; margin-bottom: 1.5rem; border-bottom: 2px solid #ddd; }
+    .tab-btn {
+      padding: 0.8rem 1.5rem; border: none; background: none; font-size: 1rem;
+      font-weight: 600; cursor: pointer; color: var(--text-muted);
+    }
+    .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Map & Location Section */
+    .location-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    iframe { width: 100%; height: 350px; border: none; border-radius: 8px; }
+
+    /* Modal / Booking Drawer */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: var(--white); padding: 2rem; border-radius: 8px; max-width: 450px; width: 90%; position: relative;
+    }
+    .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+    .booking-form label { display: block; margin-top: 1rem; font-size: 0.9rem; font-weight: 600; }
+    .booking-form input { width: 100%; padding: 0.6rem; margin-top: 0.3rem; border: 1px solid #ccc; border-radius: 4px; }
+    .btn-submit { background: var(--primary); color: var(--white); border: none; padding: 0.8rem; width: 100%; margin-top: 1.5rem; border-radius: 4px; font-weight: 700; cursor: pointer; }
+
+    /* Footer */
+    footer { background: var(--primary); color: var(--white); text-align: center; padding: 2rem 5%; margin-top: 4rem; }
+    footer p { font-size: 0.9rem; opacity: 0.8; }
+
+    @media (max-width: 768px) {
+      .location-wrapper { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="logo">Templetonia House</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#attractions">Hopetoun Guide</a>
+      <a href="#location">Location</a>
+    </nav>
+    <button class="btn-nav" onclick="openModal()">Book Direct</button>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Your Coastal Sanctuary in Hopetoun</h1>
+    <p>A spacious 4-bedroom holiday retreat just 300 meters from the ocean. Relax, unwind, and explore Western Australia’s south coast.</p>
+    <a href="#" class="btn-primary" onclick="openModal(); return false;">Check Availability</a>
+  </div>
+
+  <!-- Key Highlights Bar -->
+  <div class="features-bar">
+    <div class="feature-item">
+      <span>🌊</span>
+      <p>300m to Beach</p>
+    </div>
+    <div class="feature-item">
+      <span>🛏️</span>
+      <p>4 Beds / 2 Baths</p>
+    </div>
+    <div class="feature-item">
+      <span>👥</span>
+      <p>Sleeps up to 8</p>
+    </div>
+    <div class="feature-item">
+      <span>🍖</span>
+      <p>Patio & BBQ</p>
+    </div>
+    <div class="feature-item">
+      <span>📶</span>
+      <p>Free Wi-Fi & AC</p>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title">Welcome to Templetonia House</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem;">
+      Nestled on Templetonia Drive, this quiet coastal stay is designed for family getaways, peaceful coastal retreats, or outdoor adventure trips. Enjoy full house rental privacy with open plan living, outdoor entertainment space, and instant access to pristine beaches.
+    </p>
+
+    <!-- Content Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(event, 'living')">Living & Space</button>
+      <button class="tab-btn" onclick="switchTab(event, 'amenities')">Full Amenities</button>
+      <button class="tab-btn" onclick="switchTab(event, 'rules')">House Rules</button>
+    </div>
+
+    <div id="living" class="tab-content active">
+      <ul>
+        <li><strong>Bedrooms:</strong> 4 Bedrooms (Configurations: Queen, Double, Single beds)</li>
+        <li><strong>Bathrooms:</strong> 2 Full Bathrooms with walk-in shower & bath</li>
+        <li><strong>Living Area:</strong> Dual lounge spaces with comfortable seating & smart TV</li>
+      </ul>
+    </div>
+
+    <div id="amenities" class="tab-content">
+      <ul>
+        <li>Fully equipped kitchen (Dishwasher, Oven, Microwave, Coffee Maker)</li>
+        <li>Air conditioning & split-system heating</li>
+        <li>Private rear patio with outdoor dining table & BBQ grill</li>
+        <li>On-site private parking space for vehicles and boats</li>
+      </ul>
+    </div>
+
+    <div id="rules" class="tab-content">
+      <ul>
+        <li><strong>Check-in:</strong> 3:00 PM | <strong>Check-out:</strong> 10:00 AM</li>
+        <li>Self check-in via secure key lockbox</li>
+        <li>Non-smoking property; strict quiet hours after 10:00 PM</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section id="gallery">
+    <h2 class="section-title">Property Gallery</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80');"></div>
+      <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80');"></div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location">
+    <h2 class="section-title">Location & Surrounding Area</h2>
+    <div class="location-wrapper">
+      <div>
+        <h3>Hopetoun, Western Australia</h3>
+        <p style="margin: 1rem 0;">
+          Templetonia House is ideally positioned to explore Hopetoun’s ocean coast and the famous <strong>Fitzgerald River National Park</strong>.
+        </p>
+        <ul style="margin-left: 1.2rem;">
+          <li>300m walk to the nearest ocean access</li>
+          <li>5-minute drive to Hopetoun Town Centre (Cafes, IGA Supermarket, Bakery)</li>
+          <li>Close proximity to East Mount Barren & coastal hiking trails</li>
+        </ul>
+      </div>
+      <div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3278.2323110292724!2d120.12456!3d-33.95231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2a3e72c7d439f30f%3A0x362a521a983cf030!2sTempletonia%20House%20Hopetoun!5e0!3m2!1sen!2sau!4v1700000000000!5m2!1sen!2sau" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h3 style="color: var(--primary);">Book Your Stay</h3>
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Booking Inquiry Sent! The host will contact you shortly.'); closeModal();">
+        <label>Check-in Date</label>
+        <input type="date" required>
+        
+        <label>Check-out Date</label>
+        <input type="date" required>
+        
+        <label>Guests</label>
+        <input type="number" min="1" max="8" value="2" required>
+        
+        <label>Your Name</label>
+        <input type="text" placeholder="John Doe" required>
+        
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com" required>
+        
+        <button type="submit" class="btn-submit">Submit Reservation Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Templetonia House Hopetoun. 24 Templetonia Dr, Hopetoun WA 6348, Australia.</p>
+    <p>Contact Direct: +61 403 371 117</p>
+  </footer>
+
+  <!-- Interactivity Script -->
+  <script>
+    function openModal() {
+      document.getElementById('bookingModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('bookingModal').style.display = 'none';
+    }
+
+    function switchTab(evt, tabName) {
+      const tabContents = document.getElementsByClassName('tab-content');
+      for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+      }
+
+      const tabBtns = document.getElementsByClassName('tab-btn');
+      for (let i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].classList.remove('active');
+      }
+
+      document.getElementById(tabName).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+
+    // Close modal on outside click
+    window.onclick = function(event) {
+      const modal = document.getElementById('bookingModal');
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
